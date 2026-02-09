@@ -1,0 +1,254 @@
+:root {
+    --primary: #FFD700; /* Gold */
+    --primary-hover: #e5c100;
+    --background-dark: #0a0a0a;
+    --card-bg: #1a1a1a;
+    --text-main: #ffffff;
+}
+
+/* 1. Background Fix - Applied to HTML to prevent "black void" */
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    /* Dark overlay + your specific curtain image */
+    background:
+            linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+            url('https://i.postimg.cc/sfcYdPQW/h82er-K.webp')
+            no-repeat center center fixed !important;
+    background-size: cover !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: transparent !important; /* Makes body see-through to show HTML background */
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Transparency Wrappers - Ensures PicoCSS doesn't block the background */
+#root,
+.app,
+main.container,
+.ShowCreators,
+.EditCreator,
+.NewCreator {
+    background-color: transparent !important;
+    background-image: none !important;
+    min-height: 100vh;
+}
+
+main.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* 3. Navigation Bar */
+nav {
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid var(--primary);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul li a {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+nav ul li a[role="button"] {
+    background-color: var(--primary);
+    border: none;
+    color: black;
+    font-weight: 800;
+    padding: 0.5rem 1.2rem;
+    border-radius: 5px;
+}
+
+/* 4. Creator Grid */
+.creator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding-top: 2rem;
+}
+
+/* 5. Creator Cards */
+article.creator-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    padding: 0; /* Removes Pico default padding */
+}
+
+article.creator-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+    border-color: var(--primary);
+}
+
+.card-header {
+    height: 220px;
+    width: 100%;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.card-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+h3 {
+    color: var(--primary);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.6rem;
+}
+
+.description {
+    color: #bbbbbb;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* 6. Card Action Buttons (Bottom of Card) */
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.card-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.btn-watch { background-color: #e50914; color: white; }
+.btn-info { background-color: #333; color: white; border: 1px solid #444; }
+.btn-edit { background-color: var(--primary); color: black; }
+
+/* 7. Edit Page Buttons - Making them distinct and non-bold */
+
+/* Update Button - The Primary Action (Gold) */
+button[type="submit"] {
+    background-color: var(--primary) !important;
+    color: black !important;
+    border: none !important;
+    font-weight: normal !important; /* Non-bold */
+    font-size: 1rem;
+    height: 3.25rem;
+    margin: 0 !important;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover) !important;
+}
+
+/* Delete Button - The Danger Action (Red Outline/Minimal) */
+.delete-button {
+    background-color: transparent !important;
+    border: 1px solid #cc0000 !important;
+    color: #ff4d4d !important;
+
+    font-weight: normal !important; /* Non-bold */
+    font-size: 1rem;
+
+    height: 3.25rem;
+    padding: 0 2rem !important;
+    margin: 0 !important;
+    border-radius: 8px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+    background-color: #cc0000 !important;
+    color: white !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+}
+
+/* 8. Form Styling */
+input, textarea {
+    background-color: #222 !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    margin-bottom: 1.5rem;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.3) !important;
+}
+
+label {
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    display: block;
+    /* This adds a tiny black outline to the text */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary) !important;
+    color: black !important;
+    border: none !important;
+    border-radius: 50% !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-hover) !important;
+    transform: scale(1.1);
+}
